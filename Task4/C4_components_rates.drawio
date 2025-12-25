@@ -1,0 +1,210 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0" version="24.8.4">
+  <diagram id="C4_Components_Rates" name="C4 Components - Передача ставок">
+    <mxGraphModel dx="1434" dy="780" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Заголовок -->
+        <mxCell id="title" value="C4 Component Diagram: Передача ставок в кол-центры" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="550" y="20" width="450" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- ===== СИСТЕМА КОЛ-ЦЕНТРА ===== -->
+        <mxCell id="cc_boundary" value="Система кол-центра [Container: Java Spring Boot]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#0D5091;strokeWidth=2;dashed=1;verticalAlign=top;fontSize=12;fontStyle=1;fontColor=#0D5091;" vertex="1" parent="1">
+          <mxGeometry x="100" y="100" width="400" height="300" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="cc_ui" value="Operator UI&#xa;[Component: React.js]&#xa;&#xa;Интерфейс оператора&#xa;с разделом ставок" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#3C7FC0;fontColor=#ffffff;fontSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="130" y="150" width="130" height="90" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="cc_api" value="API Gateway&#xa;[Component: Spring]&#xa;&#xa;Маршрутизация&#xa;запросов" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#3C7FC0;fontColor=#ffffff;fontSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="290" y="150" width="130" height="90" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="cc_rates_client" value="Rates Client&#xa;[Component: Spring]&#xa;&#xa;Клиент для API&#xa;ставок АБС" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0E4D92;fontColor=#ffffff;fontSize=10;verticalAlign=top;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="130" y="280" width="130" height="90" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="cc_cache" value="Rates Cache&#xa;[Component: In-Memory]&#xa;&#xa;Локальный кэш&#xa;ставок (TTL 1ч)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0E4D92;fontColor=#ffffff;fontSize=10;verticalAlign=top;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="290" y="280" width="130" height="90" as="geometry" />
+        </mxCell>
+        
+        <!-- ===== АБС ===== -->
+        <mxCell id="abs_boundary" value="АБС [Container: Oracle + Java]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#0D5091;strokeWidth=2;dashed=1;verticalAlign=top;fontSize=12;fontStyle=1;fontColor=#0D5091;" vertex="1" parent="1">
+          <mxGeometry x="600" y="100" width="550" height="350" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="rates_api" value="Rates REST API&#xa;[Component: Java/ORDS]&#xa;&#xa;REST endpoint&#xa;для получения ставок&#xa;GET /api/rates" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0E4D92;fontColor=#ffffff;fontSize=10;verticalAlign=top;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="630" y="150" width="140" height="100" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="rates_service" value="Rates Service&#xa;[Component: PL/SQL]&#xa;&#xa;Бизнес-логика&#xa;расчёта ставок" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#3C7FC0;fontColor=#ffffff;fontSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="800" y="150" width="140" height="100" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="rates_repo" value="Rates Repository&#xa;[Component: PL/SQL]&#xa;&#xa;Доступ к данным&#xa;ставок в Oracle" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#3C7FC0;fontColor=#ffffff;fontSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="970" y="150" width="140" height="100" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="export_scheduler" value="Export Scheduler&#xa;[Component: Oracle Job]&#xa;&#xa;Планировщик&#xa;выгрузки файлов&#xa;(ежедневно 8:00)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0E4D92;fontColor=#ffffff;fontSize=10;verticalAlign=top;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="630" y="300" width="140" height="110" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="file_generator" value="File Generator&#xa;[Component: PL/SQL]&#xa;&#xa;Генерация CSV&#xa;с актуальными&#xa;ставками" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0E4D92;fontColor=#ffffff;fontSize=10;verticalAlign=top;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="800" y="300" width="140" height="110" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="sftp_client" value="SFTP Client&#xa;[Component: Java]&#xa;&#xa;Выгрузка файлов&#xa;на SFTP-сервер" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0E4D92;fontColor=#ffffff;fontSize=10;verticalAlign=top;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="970" y="300" width="140" height="110" as="geometry" />
+        </mxCell>
+        
+        <!-- ===== SFTP-СЕРВЕР ===== -->
+        <mxCell id="sftp_boundary" value="SFTP-сервер [Container: Linux/OpenSSH]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#0D5091;strokeWidth=2;dashed=1;verticalAlign=top;fontSize=12;fontStyle=1;fontColor=#0D5091;" vertex="1" parent="1">
+          <mxGeometry x="600" y="520" width="300" height="180" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="sftp_service" value="SFTP Service&#xa;[Component: OpenSSH]&#xa;&#xa;Протокол SFTP&#xa;для передачи файлов" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#3C7FC0;fontColor=#ffffff;fontSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="630" y="570" width="130" height="100" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="file_storage" value="File Storage&#xa;[Component: FileSystem]&#xa;&#xa;Хранение файлов&#xa;(30 дней)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#438DD5;strokeColor=#3C7FC0;fontColor=#ffffff;fontSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="780" y="570" width="100" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- ===== ПАРТНЁРСКИЙ КОЛ-ЦЕНТР ===== -->
+        <mxCell id="partner_boundary" value="Система партнёрского кол-центра [External]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#666666;strokeWidth=2;dashed=1;verticalAlign=top;fontSize=12;fontStyle=1;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="100" y="520" width="300" height="180" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="partner_sftp_client" value="SFTP Client&#xa;[Component]&#xa;&#xa;Забирает файлы&#xa;по расписанию" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#666666;fontColor=#ffffff;fontSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="130" y="570" width="110" height="100" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="partner_ui" value="Operator UI&#xa;[Component]&#xa;&#xa;Отображение&#xa;ставок из файла" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#666666;fontColor=#ffffff;fontSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="260" y="570" width="110" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- ===== DATABASE ===== -->
+        <mxCell id="oracle_db" value="Oracle DB&#xa;[Container]&#xa;&#xa;Таблицы ставок" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#438DD5;strokeColor=#3C7FC0;fontColor=#ffffff;fontSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="150" width="100" height="90" as="geometry" />
+        </mxCell>
+        
+        <!-- ===== RELATIONSHIPS ===== -->
+        
+        <!-- CC: UI -> API -->
+        <mxCell id="rel1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;fontSize=9;" edge="1" parent="1" source="cc_ui" target="cc_api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- CC: API -> Rates Client -->
+        <mxCell id="rel2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;fontSize=9;" edge="1" parent="1" source="cc_api" target="cc_rates_client">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="270" y="250" />
+              <mxPoint x="195" y="250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- CC: Rates Client -> Cache -->
+        <mxCell id="rel3" value="кэширует" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cc_rates_client" target="cc_cache">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- CC: Rates Client -> Rates API -->
+        <mxCell id="rel4" value="REST API&#xa;GET /api/rates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1168BD;strokeWidth=2;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cc_rates_client" target="rates_api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="195" y="470" />
+              <mxPoint x="550" y="470" />
+              <mxPoint x="550" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- АБС: Rates API -> Rates Service -->
+        <mxCell id="rel5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;fontSize=9;" edge="1" parent="1" source="rates_api" target="rates_service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- АБС: Rates Service -> Rates Repository -->
+        <mxCell id="rel6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;fontSize=9;" edge="1" parent="1" source="rates_service" target="rates_repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- АБС: Rates Repository -> Oracle DB -->
+        <mxCell id="rel7" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rates_repo" target="oracle_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- АБС: Scheduler -> File Generator -->
+        <mxCell id="rel8" value="trigger" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="export_scheduler" target="file_generator">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- АБС: File Generator -> Rates Service -->
+        <mxCell id="rel9" value="данные" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="file_generator" target="rates_service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- АБС: File Generator -> SFTP Client -->
+        <mxCell id="rel10" value="CSV" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="file_generator" target="sftp_client">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- АБС: SFTP Client -> SFTP Service -->
+        <mxCell id="rel11" value="SFTP&#xa;upload" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1168BD;strokeWidth=2;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sftp_client" target="sftp_service">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1040" y="480" />
+              <mxPoint x="695" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- SFTP: Service -> Storage -->
+        <mxCell id="rel12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;fontSize=9;" edge="1" parent="1" source="sftp_service" target="file_storage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Partner: SFTP Client -> SFTP Service -->
+        <mxCell id="rel13" value="SFTP&#xa;download" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="partner_sftp_client" target="sftp_service">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="185" y="750" />
+              <mxPoint x="560" y="750" />
+              <mxPoint x="560" y="620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Partner: SFTP Client -> Partner UI -->
+        <mxCell id="rel14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;fontSize=9;" edge="1" parent="1" source="partner_sftp_client" target="partner_ui">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- ===== LEGEND ===== -->
+        <mxCell id="legend_box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="300" width="180" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_title" value="Легенда" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="305" width="60" height="20" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="leg1" value="Новый компонент" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0E4D92;fontColor=#ffffff;fontSize=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="335" width="100" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2" value="Существующий" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#3C7FC0;fontColor=#ffffff;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="370" width="100" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3" value="Внешний" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#666666;fontColor=#ffffff;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="405" width="100" height="25" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+
